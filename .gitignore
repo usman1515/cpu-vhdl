@@ -1,0 +1,11 @@
+# virtual env
+venv*
+pyvenv*
+
+# testbench outputs
+sim_build
+tb/__pycache__
+
+# vivado
+*.jou
+*.log

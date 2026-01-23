@@ -33,8 +33,8 @@ entity reg_w16_d8 is
         -- input data ports
         i_dataD : in std_logic_vector(15 downto 0);
         -- output data ports
-        io_dataA : out std_logic_vector(15 downto 0);
-        io_dataB : out std_logic_vector(15 downto 0)
+        o_dataA : out std_logic_vector(15 downto 0);
+        o_dataB : out std_logic_vector(15 downto 0)
     );
 end entity reg_w16_d8;
 
@@ -53,8 +53,8 @@ begin
         if rising_edge(clk) then
             -- send data to output ports
             if (i_en = '1') then
-                io_dataA <= regs(to_integer(unsigned(i_sel_regA)));
-                io_dataB <= regs(to_integer(unsigned(i_sel_regB)));
+                o_dataA <= regs(to_integer(unsigned(i_sel_regA)));
+                o_dataB <= regs(to_integer(unsigned(i_sel_regB)));
                 -- read data from input port
                 if (i_wr_en = '1') then
                     regs(to_integer(unsigned(i_sel_regD))) <= i_dataD;

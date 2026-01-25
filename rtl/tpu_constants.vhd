@@ -22,7 +22,7 @@ use IEEE.numeric_std.all;
 
 package tpu_constants is
 
-    -- Opcodes
+    -- opcodes
     constant OPCODE_ADD:    std_logic_vector(3 downto 0) :=  "0000";
     -- constant OPCODE_SUB:    std_logic_vector(3 downto 0) :=  "0001";
     constant OPCODE_OR:     std_logic_vector(3 downto 0) :=  "0010";
@@ -39,6 +39,15 @@ package tpu_constants is
     constant OPCODE_JUMPEQ: std_logic_vector(3 downto 0) :=  "1101";
     -- constant OPCODE_SPEC:   std_logic_vector(3 downto 0) :=  "1110";
     -- constant OPCODE_RES2:   std_logic_vector(3 downto 0) :=  "1111";
+
+    -- conditional jump flags
+    constant CJF_EQ:    std_logic_vector(2 downto 0):= "000";
+    constant CJF_AZ:    std_logic_vector(2 downto 0):= "001";
+    constant CJF_BZ:    std_logic_vector(2 downto 0):= "010";
+    constant CJF_ANZ:   std_logic_vector(2 downto 0):= "011";
+    constant CJF_BNZ:   std_logic_vector(2 downto 0):= "100";
+    constant CJF_AGB:   std_logic_vector(2 downto 0):= "101";
+    constant CJF_ALB:   std_logic_vector(2 downto 0):= "110";
 
     -- cmp output bits
     constant CMP_BIT_EQ:    integer := 14;

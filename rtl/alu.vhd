@@ -71,7 +71,7 @@ begin
                         else
                             s_result(15 downto 0) <= X"00" & i_data_imm(7 downto 0);
                         end if;
-                        s_shouldBranch <= '0';
+                        s_should_branch <= '0';
 
                     when OPCODE_CMP =>
                         s_result(CMP_BIT_EQ) <= '1' when i_data_a = i_data_b else '0';
@@ -89,7 +89,7 @@ begin
                         s_should_branch <= '0';
 
                     when OPCODE_SHL =>
-                        s_result <= std_logic_vector(shift_left(unsigned(i_data_a), to_integer(unsigned(i_data_b(3 downto 0)))));
+                        s_result(15 downto 0) <= std_logic_vector(shift_left(unsigned(i_data_a), to_integer(unsigned(i_data_b(3 downto 0)))));
                         s_should_branch <= '0';
 
                     when OPCODE_JUMPEQ =>
@@ -98,10 +98,10 @@ begin
                         -- the condition to jump is based on alu_op(0) and dataimm(1 downto 0);
                         case (i_alu_op(0) & i_data_imm(1 downto 0)) is
                             when CJF_EQ =>  s_should_branch <= i_data_a(CMP_BIT_EQ);
-                            when CJF_AZ =>  s_should_branch <= i_data_a(CMP_BIT_Az);
-                            when CJF_BZ =>  s_should_branch <= i_data_a(CMP_BIT_Bz);
+                            when CJF_AZ =>  s_should_branch <= i_data_a(CMP_BIT_AZ);
+                            when CJF_BZ =>  s_should_branch <= i_data_a(CMP_BIT_BZ);
                             when CJF_ANZ => s_should_branch <= not i_data_a(CMP_BIT_AZ);
-                            when CJF_BNZ => s_should_branch <= not i_data_a(CMP_BIT_Bz);
+                            when CJF_BNZ => s_should_branch <= not i_data_a(CMP_BIT_BZ);
                             when CJF_AGB => s_should_branch <= i_data_a(CMP_BIT_AGB);
                             when CJF_ALB => s_should_branch <= i_data_a(CMP_BIT_ALB);
                             when others =>  s_should_branch <= '0';

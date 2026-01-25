@@ -22,7 +22,7 @@ use IEEE.numeric_std.all;
 
 entity ram_16x32 is
     port (
-        i_clk : in std_logic;
+        clk : in std_logic;
         i_we : in std_logic;
         i_addr : in std_logic_vector(15 downto 0);
         i_data : in std_logic_vector(15 downto 0);

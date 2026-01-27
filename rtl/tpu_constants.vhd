@@ -56,5 +56,11 @@ package tpu_constants is
     constant CMP_BIT_AZ:    integer := 11;
     constant CMP_BIT_BZ:    integer := 10;
 
+    -- PC unit opcodes
+    constant PCU_OP_NOP:    std_logic_vector(1 downto 0):= "00";
+    constant PCU_OP_INC:    std_logic_vector(1 downto 0):= "01";
+    constant PCU_OP_ASSIGN: std_logic_vector(1 downto 0):= "10";
+    constant PCU_OP_RESET:  std_logic_vector(1 downto 0):= "11";
+
 
 end package tpu_constants;

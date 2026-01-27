@@ -1,10 +1,9 @@
-# virtual env
-venv*
-pyvenv*
-
 # testbench outputs
-sim_build
-tb/__pycache__
+wave*
+wavelist*
+work
+*.fst
+*.vcd
 
 # vivado
 *.jou
